@@ -1,5 +1,7 @@
 package ru.netology.servlet;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import ru.netology.Config.AppConfig;
 import ru.netology.controller.ControllerConfig;
 import ru.netology.controller.PostController;
 import org.springframework.context.ApplicationContext;
@@ -13,13 +15,18 @@ import javax.servlet.http.HttpServletResponse;
 
 public class MainServlet extends HttpServlet {
     private PostController controller;
+
     @Override
     public void init() {
-        ApplicationContext context = new AnnotationConfigApplicationContext(RepositoryConfig.class,
-                ServiceConfig.class,
-                ControllerConfig.class);
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
         controller = context.getBean(PostController.class);
     }
+
+    @Autowired
+    public MainServlet(PostController controller) {
+        this.controller = controller;
+    }
+
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) {
         try {

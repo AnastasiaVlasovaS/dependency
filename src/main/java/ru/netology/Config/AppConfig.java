@@ -6,8 +6,11 @@ import ru.netology.controller.PostController;
 import ru.netology.repository.PostRepository;
 import ru.netology.service.PostService;
 
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ComponentScan;
+
 @Configuration
-@ComponentScan("com.example") // Укажите базовый пакет вашего приложения
+@ComponentScan("ru.netology")
 public class AppConfig {
 
     @Bean
